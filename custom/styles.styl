@@ -1,0 +1,123 @@
+// Custom styles for the site (loaded after the NexT theme styles).
+
+// Beach background behind the content cards.
+body {
+  background-image: url("/images/background.jpg");
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: 100% 100%;
+}
+
+// Floating cards with a gap that lets the background show through.
+.use-motion .post-block {
+  margin-top: 60px;
+  margin-bottom: 60px;
+  padding: 25px;
+  box-shadow: 0 0 5px #cacbcb;
+}
+
+.post-block {
+  margin-top: 0 !important;
+}
+
+// Blue links inside the text.
+.post-body p a {
+  color: #0593d3;
+  border-bottom: none;
+}
+
+.post-body p a:hover {
+  color: #0477ab;
+  text-decoration: underline;
+}
+
+.post-body .pub a,
+.post-body li a {
+  color: #0593d3;
+  border-bottom: none;
+}
+
+.post-body .pub a:hover,
+.post-body li a:hover {
+  color: #0477ab;
+  text-decoration: underline;
+}
+
+// Blue header.
+.headband {
+  background: #2973b2;
+}
+
+.site-brand-container {
+  background: #2973b2;
+}
+
+.post-meta-divider {
+  display: none;
+}
+
+// Tighter line spacing for all article text (theme default is 2).
+.post-body {
+  line-height: 1.3;
+}
+
+.post-body p {
+  margin-bottom: 10px;
+}
+
+
+// Math rendered at build time (SVG).
+.post-body mjx-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+.post-body mjx-container[display="true"] {
+  display: block;
+  margin: 1em 0;
+  text-align: center;
+}
+
+// Homepage: publication list and news.
+.post-body .pub {
+  margin: 0 0 1.1em;
+  padding-left: 14px;
+  border-left: 3px solid #2973b2;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.post-body .pub .pub-title {
+  font-weight: 700;
+}
+
+.post-body .pub .pub-venue {
+  font-style: italic;
+}
+
+.post-body .pub .pub-badge {
+  background: #2973b2;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 0.8em;
+  font-style: normal;
+  margin-left: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.post-body .pub .pub-links {
+  margin-left: 6px;
+}
+
+.post-body .pub .pub-links a {
+  margin-right: 10px;
+}
+
+.post-body .news-date {
+  color: #2973b2;
+  font-family: monospace;
+  font-weight: 700;
+  margin-right: 6px;
+}

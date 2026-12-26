@@ -1,0 +1,101 @@
+# NexT theme settings (overrides themes/next/_config.yml)
+# Docs: https://theme-next.org/docs/
+
+scheme: Gemini
+
+custom_file_path:
+  footer: custom/footer.swig
+  style: custom/styles.styl
+
+footer:
+  icon:
+    name: fa fa-heart
+    animated: false
+    color: "#ff0000"
+  powered: false
+
+menu:
+  home: / || fa fa-home
+  blog: /blog/ || fa fa-pen
+  tags: /tags/ || fa fa-tags
+  categories: /categories/ || fa fa-th
+  archives: /archives/ || fa fa-archive
+
+menu_settings:
+  icons: true
+  badges: false
+
+sidebar:
+  position: left
+  display: post
+  padding: 18
+  offset: 12
+  onmobile: false
+
+avatar:
+  url: /images/avatar.jpg
+  rounded: false
+  rotated: false
+
+site_state: true
+
+social:
+  E-Mail: mailto:hthuang0923@gmail.com || fa fa-envelope
+  GitHub: https://github.com/Taylor-HHT || fab fa-github
+
+social_icons:
+  enable: true
+  icons_only: false
+  transition: false
+
+toc:
+  enable: true
+  number: true
+  wrap: false
+  expand_all: false
+  max_depth: 6
+
+excerpt_description: true
+read_more_btn: true
+
+post_meta:
+  item_text: true
+  created_at: true
+  updated_at:
+    enable: true
+    another_day: true
+  categories: true
+
+back2top:
+  enable: true
+  sidebar: false
+  scrollpercent: false
+
+local_search:
+  enable: true
+  trigger: manual
+  top_n_per_article: -1
+  unescape: false
+  preload: false
+
+busuanzi_count:
+  enable: true
+  total_visitors: true
+  total_visitors_icon: fa fa-user
+  total_views: true
+  total_views_icon: fa fa-eye
+  post_views: true
+  post_views_icon: fa fa-eye
+
+# Math is rendered at build time by markdown-it-mathjax3, so the theme's
+# client-side MathJax is not needed.
+math:
+  per_page: true
+  mathjax:
+    enable: false
+  katex:
+    enable: false
+
+motion:
+  enable: true
+  async: false

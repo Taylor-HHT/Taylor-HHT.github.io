@@ -1,0 +1,134 @@
+# Hexo Configuration
+## Docs: https://hexo.io/docs/configuration.html
+
+# Site
+title: Welcome Taylor
+subtitle: ''
+description: I want auroras and sad prose.
+keywords: Huiting Huang, Taylor Huang, multimodal learning, multimodal sentiment analysis, affective computing
+author: Taylor
+language: en
+timezone: ''
+
+# URL
+url: https://taylor-hht.github.io
+permalink: :year/:month/:day/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+# Writing
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+highlight:
+  enable: true
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  enable: false
+
+# Home page setting
+# The academic homepage lives in source/index.md; the post list is served at /blog/.
+index_generator:
+  path: 'blog'
+  per_page: 10
+  order_by: -date
+
+# Category & Tag
+default_category: uncategorized
+category_map:
+tag_map:
+
+# Metadata elements
+meta_generator: true
+
+# Date / Time format
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: 'date'
+
+# Pagination
+per_page: 10
+pagination_dir: page
+
+# Include / Exclude file(s)
+include:
+  - .nojekyll
+exclude:
+ignore:
+
+# Extensions
+theme: next
+
+# Markdown renderer (hexo-renderer-markdown-it)
+# Supports ==highlight==, H~2~O, X^2^, footnotes, emoji, task lists and $math$.
+markdown:
+  preset: 'default'
+  render:
+    html: true
+    xhtmlOut: false
+    langPrefix: 'language-'
+    breaks: true
+    linkify: true
+    typographer: false
+  enable_rules:
+  disable_rules:
+  plugins:
+    - markdown-it-abbr
+    - markdown-it-cjk-breaks
+    - markdown-it-deflist
+    - markdown-it-emoji
+    - markdown-it-footnote
+    - markdown-it-ins
+    - markdown-it-mark
+    - markdown-it-sub
+    - markdown-it-sup
+    - markdown-it-task-lists
+    - markdown-it-mathjax3
+  anchors:
+    level: 1
+    collisionSuffix: ''
+    permalink: false
+
+# Local search (hexo-generator-searchdb)
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
+
+# RSS (hexo-generator-feed)
+feed:
+  enable: true
+  type: rss2
+  path: rss2.xml
+  limit: 20
+  content: false
+
+# Deployment is done by pushing the generated `public/` folder to the `main` branch.
+deploy:
+  type: ''
