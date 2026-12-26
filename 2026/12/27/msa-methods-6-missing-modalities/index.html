@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 6.3.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"taylor-hht.github.io","root":"/","scheme":"Gemini","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":true,"trigger":"manual","top_n_per_article":-1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"path":"search.xml"};
+  </script>
+
+  <meta name="description" content="What to do when a modality is missing at test time: seven papers, from cyclic translation and imagination networks to diffusion-based recovery.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Survey of MSA Methods (6): Missing Modalities">
+<meta property="og:url" content="https://taylor-hht.github.io/2026/12/27/msa-methods-6-missing-modalities/index.html">
+<meta property="og:site_name" content="Welcome Taylor">
+<meta property="og:description" content="What to do when a modality is missing at test time: seven papers, from cyclic translation and imagination networks to diffusion-based recovery.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-27T11:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T11:00:00.000Z">
+<meta property="article:author" content="Taylor">
+<meta property="article:tag" content="MSA">
+<meta property="article:tag" content="Missing Modalities">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://taylor-hht.github.io/2026/12/27/msa-methods-6-missing-modalities/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'en'
+  };
+</script>
+
+  <title>A Survey of MSA Methods (6): Missing Modalities | Welcome Taylor</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/rss2.xml" title="Welcome Taylor" type="application/rss+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">Welcome Taylor</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a>
+
+  </li>
+        <li class="menu-item menu-item-blog">
+
+    <a href="/blog/" rel="section"><i class="fa fa-pen fa-fw"></i>Blog</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
+
+  </li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+        <div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off"
+           placeholder="Searching..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div id="search-result">
+  <div id="no-result">
+    <i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://taylor-hht.github.io/2026/12/27/msa-methods-6-missing-modalities/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Taylor">
+      <meta itemprop="description" content="I want auroras and sad prose.">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Welcome Taylor">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          A Survey of MSA Methods (6): Missing Modalities
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">Posted on</span>
+
+              <time title="Created: 2026-12-27 11:00:00" itemprop="dateCreated datePublished" datetime="2026-12-27T11:00:00+00:00">2026-12-27</time>
+            </span>
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-folder"></i>
+              </span>
+              <span class="post-meta-item-text">In</span>
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                  <a href="/categories/Papers/" itemprop="url" rel="index"><span itemprop="name">Papers</span></a>
+                </span>
+            </span>
+
+          
+            <span class="post-meta-item" title="Views" id="busuanzi_container_page_pv" style="display: none;">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-eye"></i>
+              </span>
+              <span class="post-meta-item-text">Views: </span>
+              <span id="busuanzi_value_page_pv"></span>
+            </span>
+            <div class="post-description">What to do when a modality is missing at test time: seven papers, from cyclic translation and imagination networks to diffusion-based recovery.</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>Real multimodal data is rarely complete: a microphone fails, a face is occluded, the speech recogniser drops words. This chapter goes through seven papers on what to do when a modality is missing or corrupted.</p>
+<span id="more"></span>
+<h4 id="6-Missing-modalities">6. Missing modalities</h4>
+<p>Roughly, there are two routes. One is to <strong>recover</strong> what is missing (by translation, imagination, reconstruction, graph completion or diffusion) and then predict as usual. The other is to <strong>not recover</strong> and instead learn a representation that holds up on its own, for example by leaning on the most reliable modality.</p>
+<h5 id="1-Found-in-Translation-Learning-Robust-Joint-Representations-by-Cyclic-Translations-Between-Modalities-AAAI-2019">(1) Found in Translation: Learning Robust Joint Representations by Cyclic Translations Between Modalities (AAAI 2019)</h5>
+<p><strong>Tags:</strong> translation, cycle consistency</p>
+<p><strong>Problem addressed:</strong> Joint representations that need every modality as input are sensitive to noisy or missing modalities at test time.</p>
+<p><strong>Main work:</strong> The Multimodal Cyclic Translation Network (MCTN). The key insight is that translating a source modality into a target modality produces an intermediate representation that already carries joint information about both. A cyclic translation loss (forward from source to target, and backward from the predicted target to the source) makes this representation keep as much information as possible from all modalities. A hierarchical version handles three modalities. Once trained with paired data, only the source modality is needed at test time.</p>
+<p><strong>Task:</strong> MSA</p>
+<p><strong>Datasets:</strong> CMU-MOSI, ICT-MMMO, YouTube</p>
+<h5 id="2-Missing-Modality-Imagination-Network-for-Emotion-Recognition-with-Uncertain-Missing-Modalities-ACL-IJCNLP-2021">(2) Missing Modality Imagination Network for Emotion Recognition with Uncertain Missing Modalities (ACL-IJCNLP 2021)</h5>
+<p><strong>Tags:</strong> imagination, autoencoder</p>
+<p><strong>Problem addressed:</strong> In practice we do not know in advance which modality will be missing, so a fixed fusion scheme fails.</p>
+<p><strong>Main work:</strong> MMIN is one unified model for all missing patterns. It learns a robust joint representation that can predict the representation of any missing modality from the available ones (cross-modality imagination with an autoencoder and cycle consistency learning). It improves emotion recognition both when modalities are missing and in the ideal full-modality case.</p>
+<p><strong>Task:</strong> emotion recognition</p>
+<p><strong>Datasets:</strong> IEMOCAP, MSP-IMPROV</p>
+<p><strong>Code:</strong> <a target="_blank" rel="noopener" href="https://github.com/AIM3-RUC/MMIN">https://github.com/AIM3-RUC/MMIN</a></p>
+<h5 id="3-Transformer-based-Feature-Reconstruction-Network-for-Robust-Multimodal-Sentiment-Analysis-ACM-MM-2021">(3) Transformer-based Feature Reconstruction Network for Robust Multimodal Sentiment Analysis (ACM MM 2021)</h5>
+<p><strong>Tags:</strong> transformer, feature reconstruction</p>
+<p><strong>Problem addressed:</strong> Translation-based methods and tensor regularisation methods cannot cope with random feature missing in non-aligned modality sequences.</p>
+<p><strong>Main work:</strong> TFR-Net first uses intra-modal and inter-modal attention-based extractors to learn a robust representation for every element of the modality sequences. A reconstruction module then generates the missing features, supervised by a SmoothL1 loss between the generated and the complete sequences, so that the model learns semantic-level features for the missing parts.</p>
+<p><strong>Task:</strong> MSA</p>
+<h5 id="4-GCNet-Graph-Completion-Network-for-Incomplete-Multimodal-Learning-in-Conversation-IEEE-TPAMI-2023">(4) GCNet: Graph Completion Network for Incomplete Multimodal Learning in Conversation (IEEE TPAMI 2023)</h5>
+<p><strong>Tags:</strong> graph neural network, conversation</p>
+<p><strong>Problem addressed:</strong> Incomplete modalities in conversations, where who is speaking and what was said before both matter.</p>
+<p><strong>Main work:</strong> GCNet has two graph neural network modules, Speaker GNN and Temporal GNN, that capture speaker and temporal dependencies. Classification and reconstruction are optimised jointly, end to end, so that both complete and incomplete data are used for feature learning.</p>
+<p><strong>Task:</strong> incomplete multimodal learning in conversation</p>
+<p><strong>Code:</strong> <a target="_blank" rel="noopener" href="https://github.com/zeroQiaoba/GCNet">https://github.com/zeroQiaoba/GCNet</a></p>
+<h5 id="5-Incomplete-Multimodality-Diffused-Emotion-Recognition-NeurIPS-2023">(5) Incomplete Multimodality-Diffused Emotion Recognition (NeurIPS 2023)</h5>
+<p><strong>Tags:</strong> diffusion, modality recovery</p>
+<p><strong>Problem addressed:</strong> A recovered modality should follow the distribution of the real one and should also agree semantically with the modalities that are present. Earlier recovery methods struggle to get both.</p>
+<p><strong>Main work:</strong> IMDer uses a score-based diffusion model that maps Gaussian noise into the distribution space of the missing modality and recovers the data in line with its original distribution. The available modalities are embedded as the condition that guides and refines the recovery, which reduces the semantic ambiguity between the missing and the recovered modality.</p>
+<p><strong>Task:</strong> multimodal emotion recognition</p>
+<p><strong>Code:</strong> <a target="_blank" rel="noopener" href="https://github.com/mdswyz/IMDer">https://github.com/mdswyz/IMDer</a></p>
+<h5 id="6-Towards-Robust-Multimodal-Sentiment-Analysis-with-Incomplete-Data-NeurIPS-2024">(6) Towards Robust Multimodal Sentiment Analysis with Incomplete Data (NeurIPS 2024)</h5>
+<p><strong>Tags:</strong> dominant modality, noise-resistant learning</p>
+<p><strong>Problem addressed:</strong> Data incompleteness in MSA, and the lack of a comprehensive and fair comparison of existing methods under it.</p>
+<p><strong>Main work:</strong> Language usually carries the densest sentiment information, so it is treated as the dominant modality. The Language-dominated Noise-resistant Learning Network (LNLN) has a dominant modality correction (DMC) module and a dominant-modality-based multimodal learning (DMML) module. By protecting the quality of the dominant modality representation, the model stays robust across different noise scenarios. The paper also evaluates existing methods extensively under random data missing.</p>
+<p><strong>Task:</strong> MSA</p>
+<p><strong>Code:</strong> <a target="_blank" rel="noopener" href="https://github.com/Haoyu-ha/LNLN">https://github.com/Haoyu-ha/LNLN</a></p>
+<h5 id="7-Recovering-Coherent-Affective-Patterns-Addressing-Modality-Missing-in-Multimodal-Sentiment-Analysis-AAAI-2026-Oral">(7) Recovering Coherent Affective Patterns: Addressing Modality Missing in Multimodal Sentiment Analysis (AAAI 2026, Oral)</h5>
+<p><strong>Tags:</strong> two-stage recovery, mutual information (this one is my own paper 😊)</p>
+<p><strong>Problem addressed:</strong> Missing or misaligned data breaks two things: the temporal dynamics within a modality, and the correlations across modalities.</p>
+<p><strong>Main work:</strong> RECAP (REcovery of Coherent Affective Patterns) works in two stages. In the first stage, a causality-aware adversarial generator rebuilds temporal patterns at multiple granularities, and a contrastive mutual information factorisation module separates the semantics shared across modalities from the modality-specific ones. In the second stage, a mutual-information-guided attention fusion combines the complementary signals, trained with a ranking-based objective.</p>
+<p><strong>Task:</strong> MSA</p>
+<p><strong>Datasets:</strong> MOSI, MOSEI, SIMS, under various missing-modality conditions</p>
+<p><strong>Results:</strong> consistent gains over earlier methods, for example +2.71 points of ACC-7 on MOSI and +6.38 points of F1 on SIMS</p>
+<p><strong>Code:</strong> <a target="_blank" rel="noopener" href="https://github.com/Taylor-HHT/RECAP-MSA">https://github.com/Taylor-HHT/RECAP-MSA</a></p>
+<h3 id="Takeaways">Takeaways</h3>
+<ol>
+<li>Recover or not? (2) to (5) and (7) rebuild something for the missing modality. (1) only uses translation as a training signal and needs just the source modality at test time, and (6) instead protects the modality it trusts most. Recovery helps most when the missing modality carried information the others do not have.</li>
+<li>What is recovered keeps moving up: from raw features, to representations, to whole distributions with diffusion.</li>
+<li>Evaluation protocols differ a lot (a fixed missing modality or a random missing rate, a whole modality or individual frames), so numbers from different papers are hard to compare directly. This is exactly the point (6) makes.</li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/MSA/" rel="tag"># MSA</a>
+              <a href="/tags/Missing-Modalities/" rel="tag"># Missing Modalities</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/12/27/msa-methods-5-information-bottleneck/" rel="prev" title="A Survey of MSA Methods (5): Information Bottleneck">
+      <i class="fa fa-chevron-left"></i> A Survey of MSA Methods (5): Information Bottleneck
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-4"><a class="nav-link" href="#6-Missing-modalities"><span class="nav-number">1.</span> <span class="nav-text">6. Missing modalities</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#1-Found-in-Translation-Learning-Robust-Joint-Representations-by-Cyclic-Translations-Between-Modalities-AAAI-2019"><span class="nav-number">1.1.</span> <span class="nav-text">(1) Found in Translation: Learning Robust Joint Representations by Cyclic Translations Between Modalities (AAAI 2019)</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#2-Missing-Modality-Imagination-Network-for-Emotion-Recognition-with-Uncertain-Missing-Modalities-ACL-IJCNLP-2021"><span class="nav-number">1.2.</span> <span class="nav-text">(2) Missing Modality Imagination Network for Emotion Recognition with Uncertain Missing Modalities (ACL-IJCNLP 2021)</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#3-Transformer-based-Feature-Reconstruction-Network-for-Robust-Multimodal-Sentiment-Analysis-ACM-MM-2021"><span class="nav-number">1.3.</span> <span class="nav-text">(3) Transformer-based Feature Reconstruction Network for Robust Multimodal Sentiment Analysis (ACM MM 2021)</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#4-GCNet-Graph-Completion-Network-for-Incomplete-Multimodal-Learning-in-Conversation-IEEE-TPAMI-2023"><span class="nav-number">1.4.</span> <span class="nav-text">(4) GCNet: Graph Completion Network for Incomplete Multimodal Learning in Conversation (IEEE TPAMI 2023)</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#5-Incomplete-Multimodality-Diffused-Emotion-Recognition-NeurIPS-2023"><span class="nav-number">1.5.</span> <span class="nav-text">(5) Incomplete Multimodality-Diffused Emotion Recognition (NeurIPS 2023)</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#6-Towards-Robust-Multimodal-Sentiment-Analysis-with-Incomplete-Data-NeurIPS-2024"><span class="nav-number">1.6.</span> <span class="nav-text">(6) Towards Robust Multimodal Sentiment Analysis with Incomplete Data (NeurIPS 2024)</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#7-Recovering-Coherent-Affective-Patterns-Addressing-Modality-Missing-in-Multimodal-Sentiment-Analysis-AAAI-2026-Oral"><span class="nav-number">1.7.</span> <span class="nav-text">(7) Recovering Coherent Affective Patterns: Addressing Modality Missing in Multimodal Sentiment Analysis (AAAI 2026, Oral)</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Takeaways"><span class="nav-number"></span> <span class="nav-text">Takeaways</span></a></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Taylor"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Taylor</p>
+  <div class="site-description" itemprop="description">I want auroras and sad prose.</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">14</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+            <a href="/categories/">
+          
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">16</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="mailto:hthuang0923@gmail.com" title="E-Mail → mailto:hthuang0923@gmail.com" rel="noopener" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://github.com/Taylor-HHT" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;Taylor-HHT" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">Taylor</span>
+</div><div class="theme-info">
+  <span class="post-count">The whole site has a total of 70.6k words</span>
+</div>
+
+
+        
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="Total Visitors">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="Total Views">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/pisces.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+  
+<script src="/js/local-search.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>
